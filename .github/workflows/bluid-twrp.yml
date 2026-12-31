@@ -69,6 +69,7 @@ jobs:
           lunch twrp_penang_g-eng
           mka ${{ github.event.inputs.build_target }} -j$(nproc --all)
           pwd
+          ls -la "$GITHUB_WORKSPACE/twrp/device/motorola/penang_g"
           ls -la "$GITHUB_WORKSPACE/twrp/out/target/product/"
           find "$GITHUB_WORKSPACE/twrp/out" -maxdepth 4 -type f -name "*.img"
           
