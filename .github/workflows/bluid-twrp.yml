@@ -56,7 +56,10 @@ jobs:
 
       - name: Clone Device Tree (penang_g)
         run: |
-          git clone https://github.com/SavedByLight/android_device_motorola_penang_g.git $GITHUB_WORKSPACE/twrp/device/motorola/penang_g
+            set -e
+            rm -rf "$GITHUB_WORKSPACE/twrp/device/motorola/penang_g"
+            git clone --depth=1 https://github.com/SavedByLight/android_device_motorola_penang_g.git "$GITHUB_WORKSPACE/twrp/device/motorola/penang_g"
+            ls -la "$GITHUB_WORKSPACE/twrp/device/motorola/penang_g"
 
       - name: Build TWRP vendor_boot.img
         run: |
