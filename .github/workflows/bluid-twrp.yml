@@ -72,10 +72,10 @@ jobs:
            find out -maxdepth 4 -name "*.img" 2>&1 | tee -a $GITHUB_WORKSPACE/build.log || true
 
       - name: Upload Built Image as Artifact
-    uses: actions/upload-artifact@v4
-    with:
-      name: TWRP-penang_g-${{ github.event.inputs.twrp_branch }}
-      path: |
-        twrp/out/target/product/**/*.img
-        build.log
-      if-no-files-found: warn
+        uses: actions/upload-artifact@v4
+        with:
+          name: TWRP-penang_g-${{ github.event.inputs.twrp_branch }}
+          path: |
+            twrp/out/target/product/**/*.img
+            build.log
+          if-no-files-found: warn
