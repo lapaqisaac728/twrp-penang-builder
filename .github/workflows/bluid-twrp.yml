@@ -65,10 +65,13 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           lunch twrp_penang_g-eng
           mka ${{ github.event.inputs.build_target }} -j$(nproc --all)
-
+          ls -la out/target/product/penang_g/ out/target/product/penang/ 2>/dev/null || true
+          
       - name: Upload Built Image as Artifact
         uses: actions/upload-artifact@v4
         with:
           name: TWRP-penang_g-${{ github.event.inputs.twrp_branch }}
-          path: ${{ github.event.inputs.build_target == 'vendorbootimage' && format('{0}/twrp/out/target/product/penang_g/vendor_boot.img', github.workspace) || format('{0}/twrp/out/target/product/penang_g/*.img', github.workspace) }}
-          if-no-files-found: warn
+          path: |
+            **/out/target/product/penang_g/*.img
+            **/out/target/product/penang/*.img
+          if-no-files-found: error
