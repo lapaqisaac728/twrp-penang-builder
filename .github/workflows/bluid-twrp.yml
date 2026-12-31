@@ -65,7 +65,7 @@ jobs:
         run: |
           cd $GITHUB_WORKSPACE/twrp
           source build/envsetup.sh
-          export ALLOW_MISSING_DEPENDENCIES=true
+          export TW_THEME=portraid_hdpi
           lunch twrp_penang_g-eng 2>&1 | tee $GITHUB_WORKSPACE/build.log
           mka ${{ github.event.inputs.build_target }} -j$(nproc --all) 2>&1 | tee -a $GITHUB_WORKSPACE/build.log
           ls -la out/target/product/ 2>&1 | tee -a $GITHUB_WORKSPACE/build.log || true
