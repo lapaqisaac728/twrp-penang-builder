@@ -68,8 +68,9 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           lunch twrp_penang_g-eng
           mka ${{ github.event.inputs.build_target }} -j$(nproc --all)
-          ls -la out/target/product/ || true
-          find out -maxdepth 4 -name "*.img" 2>/dev/null || true
+          pwd
+          ls -la "$GITHUB_WORKSPACE/twrp/out/target/product/"
+          find "$GITHUB_WORKSPACE/twrp/out" -maxdepth 4 -type f -name "*.img"
           
       - name: Upload Built Image as Artifact
         uses: actions/upload-artifact@v4
