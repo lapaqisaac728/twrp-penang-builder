@@ -65,7 +65,8 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           lunch twrp_penang_g-eng
           mka ${{ github.event.inputs.build_target }} -j$(nproc --all)
-          ls -la out/target/product/penang_g/ out/target/product/penang/ 2>/dev/null || true
+          ls -la out/target/product/ || true
+          find out -maxdepth 4 -name "*.img" 2>/dev/null || true
           
       - name: Upload Built Image as Artifact
         uses: actions/upload-artifact@v4
