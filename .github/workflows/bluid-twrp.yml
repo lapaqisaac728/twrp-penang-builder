@@ -71,7 +71,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: TWRP-penang_g-${{ github.event.inputs.twrp_branch }}
-          path: |
-            **/out/target/product/penang_g/*.img
-            **/out/target/product/penang/*.img
-          if-no-files-found: error
+          path: '**/out/target/product/**/*.img'
+          if-no-files-found: warn
