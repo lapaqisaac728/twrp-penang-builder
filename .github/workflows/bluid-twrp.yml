@@ -61,21 +61,21 @@ jobs:
             git clone --depth=1 https://github.com/SavedByLight/android_device_motorola_penang_g.git "$GITHUB_WORKSPACE/twrp/device/motorola/penang_g"
             ls -la "$GITHUB_WORKSPACE/twrp/device/motorola/penang_g"
 
-      - name: Build TWRP vendor_boot.img
-        run: |
-          cd $GITHUB_WORKSPACE/twrp
-          source build/envsetup.sh
-          export ALLOW_MISSING_DEPENDENCIES=true
-          lunch twrp_penang_g-eng
-          mka ${{ github.event.inputs.build_target }} -j$(nproc --all)
-          pwd
-          ls -la "$GITHUB_WORKSPACE/twrp/device/motorola/penang_g"
-          ls -la "$GITHUB_WORKSPACE/twrp/out/target/product/"
-          find "$GITHUB_WORKSPACE/twrp/out" -maxdepth 4 -type f -name "*.img"
-          
+       - name: Build TWRP vendor_boot.img
+         run: |
+           cd $GITHUB_WORKSPACE/twrp
+           source build/envsetup.sh
+           export ALLOW_MISSING_DEPENDENCIES=true
+           lunch twrp_penang_g-eng 2>&1 | tee $GITHUB_WORKSPACE/build.log
+           mka ${{ github.event.inputs.build_target }} -j$(nproc --all) 2>&1 | tee -a $GITHUB_WORKSPACE/build.log
+           ls -la out/target/product/ 2>&1 | tee -a $GITHUB_WORKSPACE/build.log || true
+           find out -maxdepth 4 -name "*.img" 2>&1 | tee -a $GITHUB_WORKSPACE/build.log || true
+
       - name: Upload Built Image as Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: TWRP-penang_g-${{ github.event.inputs.twrp_branch }}
-          path: twrp/out/target/product/penang_g/vendor_boot.img
-          if-no-files-found: warn
+    uses: actions/upload-artifact@v4
+    with:
+      name: TWRP-penang_g-${{ github.event.inputs.twrp_branch }}
+      path: |
+        twrp/out/target/product/**/*.img
+        build.log
+      if-no-files-found: warn
